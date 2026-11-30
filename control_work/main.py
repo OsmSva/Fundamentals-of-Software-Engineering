@@ -47,19 +47,20 @@ id5 = -1
 
 def set_max_and_id(idx, value, amount, ID):
     global max5, id5, max4, id4, max3, id3
+    current = 1000.0 / value * amount
     if value != 0:
         if idx == 5:
-            if max5 > 1000.0 / value * amount:
+            if max5 > current:
                 id5 = ID
-                max5 = 1000.0 / value * amount
+                max5 = current
         elif idx == 4:
-            if max4 > 1000.0 / value * amount:
+            if max4 > current:
                 id4 = ID
-                max4 = 1000.0 / value * amount
+                max4 = current
         elif idx == 3:
-            if max3 > 1000.0 / value * amount:
+            if max3 > current:
                 id3 = ID
-                max3 = 1000.0 / value * amount
+                max3 = current
     return True
     
 print("Загрузка данных началась!")
