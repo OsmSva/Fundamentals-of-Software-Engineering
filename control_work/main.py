@@ -63,7 +63,7 @@ def set_max_and_id(idx, value, amount, ID):
     return True
     
 print("Загрузка данных началась!")
-for page in range(1, 61):
+for page in range(1, 1000):
     try:
         params = {"group": 0, "group_limit": 800, "limit": 50, "page": page}
         resp = requests.get('https://catalog.onliner.by/sdapi/catalog.api/search/dram', params)
