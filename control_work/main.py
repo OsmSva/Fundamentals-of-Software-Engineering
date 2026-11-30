@@ -37,28 +37,31 @@ def get_value(name):
         value = 128
     return value
 
-max3 = -1.0
-max4 = -1.0
-max5 = -1.0
+max3 = 1e9
+max4 = 1e9
+max5 = 1e9
 
 id3 = -1
 id4 = -1
 id5 = -1
 
 def set_max_and_id(idx, value, amount, ID):
-    if idx == 5:
-        if max5 < 1000.0 / value * amount:
-            id5 = ID
-            max5 = 1000.0 / value * amount
-    elif idx == 4:
-        if max4 < 1000.0 / value * amount:
-            id4 = ID
-            max4 = 1000.0 / value * amount
-    elif idx == 3:
-        if max3 < 1000.0 / value * amount:
-            id3 = ID
-            max3 = 1000.0 / value * amount
-
+    global max5, id5, max4, id4, max3, id3
+    if value != 0:
+        if idx == 5:
+            if max5 > 1000.0 / value * amount:
+                id5 = ID
+                max5 = 1000.0 / value * amount
+        elif idx == 4:
+            if max4 > 1000.0 / value * amount:
+                id4 = ID
+                max4 = 1000.0 / value * amount
+        elif idx == 3:
+            if max3 > 1000.0 / value * amount:
+                id3 = ID
+                max3 = 1000.0 / value * amount
+    return True
+    
 print("Загрузка данных началась!")
 for page in range(1, 61):
     try:
@@ -69,9 +72,10 @@ for page in range(1, 61):
             ID = product["id"]
             FULL_NAME = product["full_name"]
             amount = float(product["prices"]["price_min"]["amount"])
-            value = get_value(FULL_NAME)
-            name = get_name(FULL_NAME)
+            value = float(get_value(FULL_NAME))
+            name = int(get_name(FULL_NAME))
             pprint(f"{ID}: {amount} : {value} : {name}")
+            set_max_and_id(name, value, amount, ID)
     except Exception as e:
         print("Загрузка данных закончена!")
         break
